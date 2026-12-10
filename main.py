@@ -39,4 +39,17 @@ def create_client(client:ClientCreate) -> dict:
 @app.get("/clients/", response_model=list[ClienResponse])
 def get_clients():
     return list(clients_db.values())
+
+
+@app.delete("/client/{client_id}", response_model=dict)
+def delete_client(client_id: str):
+    # Проверяем, есть ли такой клиент в базе
+    if client_id not in clients_db:
+        # Если нет, возвращаем ошибку 404 (Not Found)
+        raise HTTPException(status_code=404, detail=f"Client with id {client_id} not found")
+    
+    # Удаляем клиента из словаря
+    deleted_client = clients_db.pop(client_id)
+    
+    return {"message": f"Client {deleted_client['name']} successfully deleted"}
     
