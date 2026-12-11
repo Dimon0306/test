@@ -58,7 +58,3 @@ def search_client_by_phone(phone: str):
     # Ищем клиента по телефону
     for client in clients_db.values():
         
-
-
-
-    
