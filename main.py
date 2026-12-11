@@ -52,4 +52,13 @@ def delete_client(client_id: str):
     deleted_client = clients_db.pop(client_id)
     
     return {"message": f"Client {deleted_client['name']} successfully deleted"}
+
+@app.get("/clients/search")
+def search_client_by_phone(phone: str):
+    # Ищем клиента по телефону
+    for client in clients_db.values():
+        
+
+
+
     
