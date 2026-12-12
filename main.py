@@ -58,3 +58,7 @@ def delete_client(client_id: str):
 @app.get("/clients/search")
 def search_client_by_phone(phone: str):
     # Ищем клиента по телефону
+    for client in clients_db.values():
+        if client["phone"] == phone:
+            return client
+    raise HTTPException(status_code=404, detail="Client not found")
