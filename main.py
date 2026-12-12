@@ -55,3 +55,6 @@ def delete_client(client_id: str):
 
 
         
+@app.get("/clients/search")
+def search_client_by_phone(phone: str):
+    # Ищем клиента по телефону
